@@ -1,0 +1,138 @@
+@font-face {
+  font-family: 'Quicksand'; 
+  src: url('../fonts/Quicksand-VariableFont_wght.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+}
+
+
+/* CONTENEDOR GENERAL */
+.usuarios {
+    width: 80%;
+    margin: 40px auto;
+}
+
+/* HEADER */
+.usuarios h2 {
+    background-color: white;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+/* BOTONES */
+
+.btn-new,
+.btn-update,
+.btn-delete {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    display: inline-block;
+    font-family: 'Quicksand';
+}
+
+.btn-new { 
+    background-color: goldenrod; 
+}
+
+.btn-update { 
+    background-color: #4CAF50; 
+}
+
+.btn-delete { 
+    background-color: #f44336; 
+    border: none;
+    cursor: pointer;
+    font-family: 'Quicksand';
+}
+
+.btn-new:hover,
+.btn-update:hover,
+.btn-delete:hover {
+    opacity: 0.8;
+}
+
+/* ===================== */
+/* TABLA */
+/* ===================== */
+
+.usuarios table {
+    margin: 30px auto;
+    width: 80%;
+    background-color: rgb(213, 212, 235);
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.usuarios th {
+    background-color: #8986b2;
+    color: white;
+    padding: 12px;
+}
+
+.usuarios td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.usuarios tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ===================== */
+/* FORMULARIO GRANDE */
+/* ===================== */
+
+.usuarios form {
+    background-color: white;
+    width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.usuarios label {
+    font-weight: bold;
+    text-align: left;
+}
+
+.usuarios input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Botón submit del formulario grande, se pone > para que no interfiera con el botón delete */
+.usuarios > form button[type="submit"] {
+    margin-top: 15px;
+    background-color: #8986b2;
+}
+
+/* ===================== */
+/* FORM PEQUEÑO*/
+/* ===================== */
+
+.usuarios table form {
+    background: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    display: inline;
+}

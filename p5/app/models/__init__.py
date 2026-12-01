@@ -1,0 +1,1 @@
+from .objeto import Objeto, Usuario

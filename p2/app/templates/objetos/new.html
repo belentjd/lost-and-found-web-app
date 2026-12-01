@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<header>
+    <h1>Crear objeto perdido</h1>
+</header>
+
+<form action="{{ url_for('objetos.create_objeto') }}" method="POST" class="formulario" enctype="multipart/form-data"> 
+    <label>Nombre del objeto</label>
+    <input type="text" name="nombre" required>
+
+    <label>Imagen</label>
+    <input type="file" name="imagen" accept="image/*" required>
+
+    <label>Fecha de pérdida</label>
+    <input type="date" name="fecha" required>
+
+    <label>Lugar</label>
+    <input type="text" name="lugar" required>
+
+    <label>Más información</label>
+    <input type="text" name="descripcion" required>
+
+    <button type="submit">Crear</button>
+</form>
+
+<a href="{{ url_for('objetos.list_objetos') }}">Volver al listado</a>
+
+{% endblock %}      

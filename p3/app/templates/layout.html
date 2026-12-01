@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Objetos Perdidos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">
+        <img src= "{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo"/>
+    </a>
+    <a href="/">Inicio</a> 
+    <a href="/about">About</a>
+    <a href="/objetos">Objetos</a>
+    <a href="/usuarios">Usuarios</a>
+</nav>
+
+<hr>
+
+<div class="container-alertas">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+</div>
+
+{% block content %}
+{% endblock %}
+
+<hr>
+
+<footer>Belén Tejido Palacios</footer>
+
+</body>
+</html>

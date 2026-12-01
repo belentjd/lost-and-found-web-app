@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+
+<div class="home">
+    <header>
+        <h1>Objetos Perdidos</h1>
+        <h2>Encuentra o publica objetos perdidos en la facultad fácilmente</h2>
+    </header>
+
+    <div class="galeria-flex">
+        <img src="{{ url_for('static', filename='images/etsit.jpg') }}">
+        <img src="{{ url_for('static', filename='images/hall.jpg') }}">
+    </div>
+
+    <div class="opiniones">
+        <h3>Opiniones</h3>
+
+        <div class="tarjetas-opiniones">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>Marta P.</h4>
+                        <div class="estrellas">★★★★★</div>
+                    </div>
+                    <div class="card-back">
+                        <img src="{{ url_for('static', filename='images/persona1.jpg') }}">
+                        <p>"Recuperé mi cartera en solo un día. ¡Muy útil!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>Daniel R.</h4>
+                        <div class="estrellas">★★★★☆</div>
+                    </div>
+                    <div class="card-back">
+                        <img src="{{ url_for('static', filename='images/persona2.jpg') }}">
+                        <p>"Es una idea genial para mejorar la organización."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>Lucía G.</h4>
+                        <div class="estrellas">★★★★★</div>
+                    </div>
+                    <div class="card-back">
+                        <img src="{{ url_for('static', filename='images/persona3.jpg') }}">
+                        <p>"Muy sencilla de usar y realmente efectiva."</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

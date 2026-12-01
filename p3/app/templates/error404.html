@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Error 404</h1>
+<p>La página que buscas no existe.</p>
+<a href="{{ url_for('objetos.list_objetos') }}">Volver al inicio</a>
+{% endblock %}

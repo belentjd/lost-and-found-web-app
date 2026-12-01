@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/objetos.css') }}">
+
+<div class="objetos">
+    <header>
+        <h1>Actualizar objeto perdido</h1>
+    </header>
+
+    <form class="formulario" action="{{ url_for('objetos.update_objeto', objeto_id=objeto.id) }}" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_method" value="PUT">
+
+        <label>Nombre del objeto</label>
+        <input type="text" name="nombre" value="{{ objeto.nombre }}">
+
+        <label>Imagen</label>
+        <input type="file" name="imagen" accept="image/*">
+
+        <label>Fecha de pérdida</label>
+        <input type="date" name="fecha" value="{{ objeto.fecha }}">
+
+        <label>Lugar</label>
+        <input type="text" name="lugar" value="{{ objeto.lugar }}">
+
+        <label>Más información</label>
+        <input type="text" name="descripcion" value="{{ objeto.descripcion }}">
+        
+        <button type="submit">Actualizar</button>
+    </form>
+</div>
+{% endblock %}
