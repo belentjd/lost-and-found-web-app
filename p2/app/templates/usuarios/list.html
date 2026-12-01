@@ -1,0 +1,31 @@
+<h2>Lista de Usuarios</h2>
+
+<a href="{{ url_for('usuarios.new_usuario') }}">
+    Nuevo Usuario
+</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for usuario in usuarios %}
+    <tr>
+        <td>{{ usuario.id }}</td>
+        <td>{{ usuario.username }}</td>
+        <td>{{ usuario.email }}</td>
+        <td>
+            <a href="{{ url_for('usuarios.show_usuario', id=usuario.id) }}">Ver</a>
+            <a href="{{ url_for('usuarios.edit_usuario', id=usuario.id) }}">Editar</a>
+
+            <form action="{{ url_for('usuarios.delete_usuario', id=usuario.id) }}" method="post" style="display:inline;">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit">Borrar</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

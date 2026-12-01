@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/objetos.css') }}">
+
+<div class="objetos">
+    <h1>{{ objeto.nombre }}</h1>
+
+    <img src="{{ url_for('static', filename='assets/images/' + objeto.filename) }}" class="img-objeto">
+
+    <ul>
+        <li><strong>Descripción:</strong> {{ objeto.descripcion }}</li>
+        <li><strong>Fecha:</strong> {{ objeto.fecha }}</li>
+        <li><strong>Lugar:</strong> {{ objeto.lugar }}</li>
+    </ul>
+
+    <a href="/objetos/{{ objeto.id }}/edit" class="btn-update">Editar</a>
+    <a href="/objetos">Volver al listado</a>
+</div>
+{% endblock %}

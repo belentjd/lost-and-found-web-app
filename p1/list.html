@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LIST</title>
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+
+    <body>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="about.html">Sobre la página</a>
+            <a href="new.html">Nuevo objeto</a>
+        </nav>
+
+        <header>
+            <h1>Lista de objetos perdidos</h1>
+            <a class="btn-new" href="new.html">New</a>
+        </header>
+
+        <table class="btn-table">
+            <tr>
+            <th>Imagen</th>
+            <th>Objeto</th>
+            <th>Fecha</th>
+            <th>Lugar</th>
+            <th>Acciones</th>
+            </tr>
+
+            <tr class="fila-objeto">
+                <td><img src="img/mochila.jpg" alt="Mochila azul" class="img-objeto"></td>
+
+                <td class="celda-info">
+                    Mochila azul
+                    <div class="info-extra">
+                        Color azul oscuro, marca Nike, con apuntes dentro.
+                    </div>
+                </td>
+
+                <td>10/10/2025</td>
+
+                <td>Biblioteca</td>
+
+                <td>
+                    <a href="update.html" class="btn-update">Update</a>
+                    <button class="btn-delete">Delete</button>
+                </td>
+
+                
+            </tr>
+
+            <tr class="fila-objeto">
+                <td><img src="img/llaves.jpg" alt="Llaves" class="img-objeto"></td>
+
+                <td class="celda-info">
+                    Llaves
+                    <div class="info-extra">
+                        Un poco óxidadas, encontradas junto a su llavero.
+                    </div>
+                </td>
+
+                <td>08/10/2025</td>
+
+                <td>Cafetería</td>
+
+                <td>
+                    <a href="update.html" class="btn-update">Update</a>
+                    <button class="btn-delete">Delete</button>
+                </td>
+
+                
+            </tr>
+        </table>
+        
+        <div class="galeria-list">
+            <img src="img/biblioteca.jpg" alt="Biblioteca ETSIT">
+            <img src="img/biblioteca2.jpg" alt="Biblioteca ETSIT interior">
+            <img src="img/clases.jpg" alt="Aulas ETSIT">
+        </div>
+
+        <footer>
+            Autor: Belén Tejido Palacios
+        </footer>
+    </body>
+</html>

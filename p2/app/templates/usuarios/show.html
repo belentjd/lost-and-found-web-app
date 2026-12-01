@@ -1,0 +1,8 @@
+<h2>Detalle del Usuario</h2>
+
+<p><strong>ID:</strong> {{ usuario.id }}</p>
+<p><strong>Username:</strong> {{ usuario.username }}</p>
+<p><strong>Email:</strong> {{ usuario.email }}</p>
+<p><strong>Password:</strong> {{ usuario.password }}</p>
+
+<a href="{{ url_for('usuarios.list_usuarios') }}">Volver</a>

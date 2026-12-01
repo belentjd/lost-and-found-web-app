@@ -1,0 +1,169 @@
+openapi: 3.0.3
+info:
+  title: API de la página de objetos perdidos
+  description: Servicio para gestionar objetos perdidos y encontrados en la facultad.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Servidor local de desarrollo
+
+
+components:
+  schemas:
+    # Este equivale a nuestro ObjetoDTO de salida
+    Objeto:
+      type: object
+      required: # Campos que siempre van a estar presentes
+        - id
+        - nombre
+        - descripcion
+        - fecha
+        - lugar
+        - user_id
+      properties:
+        id:
+          type: integer
+          example: 101
+        nombre:
+          type: string
+          example: "Movil"
+        descripcion:
+          type: string
+          example: "Modelo iPhone 17 rojo"
+        fecha:
+          type: string
+          format: date 
+          example: "2024-03-10"
+        lugar:
+          type: string
+          default: "Madrid"
+        filename:
+          type: string
+          nullable: true
+          example: "imagen.jpg"
+        user_id:
+          type: string
+          format: uuid
+
+    # Este equivale a nuestro NewViaDTO de entrada (sin ID)
+    CreateObjeto:
+      type: object
+      required:
+        - nombre
+        - descripcion
+        - fecha
+        - lugar
+        - user_id
+      properties:
+        nombre:
+          type: string
+        descripcion:
+          type: string
+        fecha:
+          type: string
+          format: date
+        lugar:
+          type: string
+        filename:
+          type: string
+          nullable: true
+        user_id:
+          type: string
+
+paths:
+
+  /objetos:
+    get:
+      summary: Obtener todos los objetos
+      tags:
+        - Objetos
+      responses:
+        "200":
+          description: Lista de objetos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Objeto"
+
+    post:
+      summary: Crear un objeto
+      tags:
+        - Objetos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateObjeto"
+      responses:
+        "201":
+          description: Objeto creado
+          content:
+            application/json:
+              example:
+                message: "Objeto creado"
+
+  /objetos/{id}:
+    get:
+      summary: Obtener objeto por ID
+      tags:
+        - Objetos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Objeto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Objeto"
+        "404":
+          description: Objeto no encontrado
+
+    put:
+      summary: Actualizar objeto
+      tags:
+        - Objetos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateObjeto"
+      responses:
+        "200":
+          description: Objeto actualizado
+          content:
+            application/json:
+              example:
+                message: "Objeto actualizado"
+
+    delete:
+      summary: Eliminar objeto
+      tags:
+        - Objetos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Objeto eliminado
+          content:
+            application/json:
+              example:
+                message: "Objeto eliminado"

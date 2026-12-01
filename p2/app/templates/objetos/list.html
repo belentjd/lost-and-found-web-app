@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<header>
+    <h1>Lista de objetos perdidos</h1>
+    <a class="btn-new" href="{{ url_for('objetos.new_objeto') }}">New</a>
+
+</header>
+
+<form method="GET" class="filtros">
+
+    <input type="text" name="nombre" placeholder="Buscar por nombre">
+
+    <input type="text" name="lugar" placeholder="Buscar por lugar">
+
+    <button type="submit">Filtrar</button>
+
+</form>
+
+<table class="btn-table">
+    <tr>
+    <th>Imagen</th>
+    <th>Objeto</th>
+    <th>Fecha</th>
+    <th>Lugar</th>
+    <th>Acciones</th>
+    </tr>
+
+    {% for objeto in objetos %}
+    <tr class="fila-objeto">
+        <td><img src="{{ url_for('static', filename='img/' + objeto.imagen) }}" class="img-objeto"></td>
+
+        <td class="celda-info">
+            {{ objeto.nombre }}
+            <div class="info-extra">
+                {{ objeto.descripcion }}
+            </div>
+        </td>
+
+        <td>{{ objeto.fecha }}</td>
+
+        <td>{{ objeto.lugar }}</td>
+
+        <td>
+            <a href="{{ url_for('objetos.edit_objeto', objeto_id=objeto.id) }}" class="btn-update">Update</a>
+            <a href="{{ url_for('objetos.show_objeto', objeto_id=objeto.id) }}" class="btn-update">Show</a>
+            <form action="{{ url_for('objetos.delete_objeto', objeto_id=objeto.id) }}" method="post" style="display:inline">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit" class="btn-delete">Delete</button>
+            </form>
+
+        </td>
+
+        
+    </tr>
+    {% endfor %}
+</table>
+
+<div class="galeria-list">
+    <img src="{{ url_for('static', filename='img/biblioteca.jpg') }}">
+    <img src="{{ url_for('static', filename='img/biblioteca2.jpg') }}">
+    <img src="{{ url_for('static', filename='img/clases.jpg') }}">
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/objetos.css') }}">
+
+<header>
+    <h1>Sobre esta página</h1>
+</header>
+
+<div class="texto-about">
+    <div class="bienvenida">
+        <h3>¿Qué es esta plataforma?</h3>
+        <p>
+            Esta página web está diseñada para ayudar a estudiantes y personal de la ETSIT-UPM
+            a recuperar objetos perdidos dentro de la facultad. Cada día se extravían
+            mochilas, llaves, móviles o apuntes, y muchas veces alguien los encuentra.
+        </p>
+        <p>
+            Nuestro objetivo es facilitar la comunicación entre quien pierde algo
+            y quien lo encuentra, creando una comunidad más colaborativa.
+        </p>
+    </div>
+    <details class="faq">
+        <summary>¿Cómo puedo publicar un objeto perdido?</summary>
+        <p>Accede a la sección "Nuevo objeto" desde el menú y rellena el formulario con la información solicitada.</p>
+    </details>
+
+    <details class="faq">
+        <summary>¿Quién puede ver los objetos publicados?</summary>
+        <p>Cualquier persona puede consultar la lista de objetos perdidos desde la web.</p>
+    </details>
+
+    <details class="faq">
+        <summary>¿Qué hago si encuentro un objeto?</summary>
+        <p>Puedes publicarlo como objeto encontrado indicando el lugar y la fecha.</p>
+    </details>
+    
+    <p>Puedes llamar al teléfono de la secretaría para más información: <a href= "tel:+34910672173">+34 910 67 21 73</a></p>
+    
+</div>
+
+<div class="galeria-grid">
+    <img src="{{ url_for('static', filename= 'images/llavero.jpg') }}">
+    <img src="{{ url_for('static', filename='images/cartera.jpg') }}">
+    <img src="{{ url_for('static', filename='images/mochila.jpg') }}">
+    <img src="{{ url_for('static', filename='images/movil.jpg') }}">
+    <img src="{{ url_for('static', filename='images/reloj.jpg') }}">
+    <img src="{{ url_for('static', filename='images/gafas.jpg') }}">
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+
+<div class="usuarios">
+    <h2>Lista de Usuarios</h2>
+
+    <a href="{{ url_for('usuarios.new_usuario') }}" class="btn-new">
+        Nuevo Usuario
+    </a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.id }}</td>
+            <td>{{ usuario.username }}</td>
+            <td>{{ usuario.email }}</td>
+            <td>{{ usuario.role }}</td>
+            <td>
+                <a href="{{ url_for('usuarios.show_usuario', id=usuario.id) }}" class="btn-update">Ver</a>
+                <a href="{{ url_for('usuarios.edit_usuario', id=usuario.id) }}" class="btn-update">Editar</a>
+
+                <form action="{{ url_for('usuarios.delete_usuario', id=usuario.id) }}" method="post" style="display:inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn-delete">Borrar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
